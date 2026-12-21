@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gustavo Higa - Senior Unity Developer</title>
+<meta name="description" content="Led development on award-winning VR narrative experiences and video games. Very proficient in Unity, C#, and VR development. Proven experience leading projects from concept to launch. I'm comfortable leading teams of experts and managing development in its entirety, communicating needs to other departments, providing tools and expertise.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gustavo Higa - Senior Unity Developer">
+<meta property="og:description" content="Led development on award-winning VR narrative experiences and video games. Very proficient in Unity, C#, and VR development. Proven experience leading projects from concept to launch. I'm comfortable leading teams of experts and managing development in its entirety, communicating needs to other departments, providing tools and expertise.">
+<meta property="og:image" content="https://goyoman.github.io/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="A one-page personal portfolio website for a senior Unity developer, with a hero introduction, a looping project reel that crossfades between video clips, a work experience timeline, education, skills and contact links. Dark charcoal page with a bright orange accent. Also known as a developer CV site or game developer resume page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, direct, a senior developer's showreel page.
+   IDEA: an engine viewport — the reel sits in a framed "Game view" window.
+   PICTURE: the crossfading project reel, right of the intro, ~50% of first screen.
+   COLOUR and TYPE: charcoal ground, hot orange accent, warm off-white ink; Archivo display + Inter body.
+   LAYOUT: sticky nav, hero split text/reel, then ruled timeline, education, skills, contact band in orange. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ef,#121212);--bg2:light-dark(#ffffff,#1b1b1b);--ink:light-dark(#18140f,#f3eee8);--mute:light-dark(#5e5750,#a39b92);--body:light-dark(#3a342e,#d6d0c9);--line:light-dark(#e2dcd4,#2c2a28);--or:light-dark(#c94a00,#ff8a45);--or-ink:var(--or)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,48px);font-weight:800;margin-bottom:28px}
+h2::after{content:"";display:block;width:48px;height:4px;margin-top:14px;border-radius:2px;background:var(--or)}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 20px Archivo,sans-serif;text-decoration:none}
+.logo span{color:var(--or)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:inline-block;padding:10px 12px;text-decoration:none;font-weight:500;font-size:15px;color:var(--mute);border-radius:8px}
+nav ul a:hover{color:var(--ink);background:var(--bg2)}
+nav ul a[aria-current=true]{color:var(--ink)}
+.cur{display:none}
+/* phones and narrow screens: links sit behind a menu button */
+@media(max-width:860px){
+  nav .wrap{padding:8px 16px;gap:0}
+  .cur{display:block;margin:0 0 0 auto;min-height:44px;padding:0 12px;background:none;border:0;color:var(--ink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
+  .cur::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+  nav.open .cur::after{transform:translateY(1px) rotate(225deg)}
+  nav ul a{position:relative}
+  nav ul a[aria-current=true]::before{content:"";position:absolute;left:0;top:50%;width:3px;height:18px;margin-top:-9px;border-radius:2px;background:var(--or)}
+  nav::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--or);transform:scaleX(var(--p,0));transform-origin:0 50%}
+  nav ul{display:none;width:100%;flex-direction:column;padding-top:8px}
+  nav.open ul{display:flex}
+  nav ul a{display:block;padding:12px}
+}
+/* wide screens: left sidebar; narrow screens keep the top bar */
+@media(min-width:861px){
+  :root{--side:190px}
+  html{scroll-padding-top:0}
+  body{padding-left:var(--side)}
+  nav{position:fixed;top:0;bottom:0;left:0;width:var(--side);border-bottom:0;border-right:1px solid var(--line);overflow-y:auto}
+  nav .wrap{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:28px;padding:28px 16px}
+  nav .logo{padding:0 12px}
+  nav ul{flex-direction:column}
+  nav ul a{display:block}
+}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">GH<span>.</span></a>
+    <button class="cur" type="button" aria-expanded="false" aria-controls="navlist">Summary</button>
+    <ul id="navlist">
+      <li><a href="#top">Summary</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#languages">Languages</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+  </div>
+</nav>
+<script>
+{const nav=document.querySelector('nav'),btns=nav.querySelectorAll('.cur');
+const set=o=>{nav.classList.toggle('open',o);btns.forEach(b=>b.setAttribute('aria-expanded',o))};
+btns.forEach(b=>b.onclick=()=>set(!nav.classList.contains('open')));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+addEventListener('pointerdown',e=>{if(!nav.contains(e.target))set(false)});}
+</script>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:start}
+.pre{color:var(--or-ink);font-weight:600;font-size:18px;margin:0 0 12px}
+.hero h1{font-size:clamp(48px,7vw,88px);font-weight:800;letter-spacing:-.02em}
+.years{font:700 clamp(18px,2vw,22px)/1.3 Archivo,sans-serif;margin:22px 0 14px}
+.years b{color:var(--or-ink)}
+.sum{color:var(--body);font-size:17px;max-width:58ch;margin:0 0 30px}
+.links{display:flex;flex-wrap:wrap;gap:14px}
+.links a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:none;border:2px solid var(--or);color:var(--ink);text-decoration:none;font-weight:600;transition:transform .2s}
+.links a:hover{transform:translateY(2px)}
+.links a.bw{border-color:var(--mute)}
+.links svg{width:20px;height:20px;flex:none}
+/* Reel: bare video, feathered edges, static windows */
+.win{position:relative;margin:0;pointer-events:none;user-select:none}
+.stage{display:flex;flex-direction:column;gap:clamp(8px,1.6vw,20px)}
+.item{position:relative;width:74%;opacity:0;transition:opacity 2s ease}
+.item:nth-child(odd){align-self:flex-end}
+.item.on{opacity:1}
+.slide{aspect-ratio:16/9;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.slide video{width:100%;height:100%;object-fit:cover;display:block}
+.cap{opacity:0;position:absolute;left:7%;bottom:9%;color-scheme:dark;color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.6);white-space:nowrap;pointer-events:none}
+.cap b{display:block;font:700 clamp(14px,1.4vw,18px)/1.2 Archivo,sans-serif}
+.cap small{display:block;margin-top:2px;color:var(--mute);font-size:clamp(12px,1.1vw,14px)}
+.ph{width:100%;height:100%;display:grid;place-items:center;text-align:center;color:#fff;padding:24px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}}
+</style>
+<header class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="pre">Senior Unity Developer</p>
+      <h1>Gustavo Higa</h1>
+      <p class="years"><b>10+ years</b> of experience shipping games and applications</p>
+      <p class="sum">Led development on award-winning VR narrative experiences and video games. Very proficient in Unity, C#, and VR development. Proven experience leading projects from concept to launch. I'm comfortable leading teams of experts and managing development in its entirety, communicating needs to other departments, providing tools and expertise.</p>
+      <div class="links">
+      <a href="mailto:goyohiga@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+      <a href="https://www.linkedin.com/in/goyohiga/" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>LinkedIn</a>
+      <a href="files/CV%20GH.pdf" download="CV GH.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>Download CV</a>
+      <a class="bw" href="files/CV%20GH%20B%26W.pdf" download="CV GH B&amp;W.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>Download CV B&amp;W</a>
+    </div>
+    </div>
+    <figure class="win" aria-label="Project reel">
+      <div class="stage" id="stage"></div>
+    </figure>
+  </div>
+</header>
+
+<style>
+#top{padding-bottom:clamp(8px,2vw,24px)}
+#projects{padding-top:clamp(16px,3vw,40px)}
+.fp{display:grid;gap:24px}
+.proj{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;color-scheme:dark;color:var(--ink);background:#121212 center/cover no-repeat;min-height:420px;display:grid;align-items:end}
+.proj::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.4) 100%)}
+@media(max-width:860px){.proj::before{background:rgba(10,10,10,.7);pointer-events:none}.proj .top{z-index:-2}.proj .logo-i{transform:scale(.5);transform-origin:100% 100%}.proj .in{pointer-events:none}}
+.proj .in{padding:clamp(22px,4vw,48px);display:grid;gap:14px;max-width:760px}
+.proj .top{position:absolute;right:clamp(22px,4vw,48px);bottom:clamp(22px,4vw,48px);display:flex;align-items:flex-end}
+.proj .logo-i{height:44px;width:auto;max-width:180px;object-fit:contain;filter:brightness(0) invert(1)}
+.proj .logo-t{font:800 22px Archivo,sans-serif;letter-spacing:.02em}
+.proj h3{font-size:clamp(34px,5vw,56px);font-weight:800;margin:0}
+.proj .role{font:600 18px Inter,sans-serif;color:var(--or);margin:-6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{padding:6px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:14px;font-weight:500;color:var(--body)}
+.pts{margin:4px 0 0;padding-left:20px;color:var(--body)}
+.pts li{padding:3px 0}
+.proj .top{text-decoration:none;color:inherit;transition:opacity .2s}
+.proj .top:hover{opacity:.75}
+</style>
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Featured Projects</h2>
+    <div class="fp" id="fp"></div>
+  </div>
+</section>
+
+<style>
+#about p{margin:0;max-width:62ch;color:var(--body);font-size:18px}
+#about p+p{margin-top:1em}
+</style>
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p>Hello, I'm Gustavo Higa, an Argentinian living in Barcelona, Spain.</p>
+    <p>In my career I've been called Technician, Artist, Programmer, and Designer. But what I really am is a Gamer, and a bit of a Daydreamer.</p>
+    <p>What drives me the most is passion. Other people's passion. What other geniuses can do and think and say, to weld reality into a fantasy like magicians of the unknown.</p>
+    <p>I like to be there when the impossible is in the making, where the unsuspected and unthinkable are welcome and the otherworldly is fed.</p>
+    <p>Because we need to create what doesn't exist yet.</p>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.when{font:700 17px Archivo,sans-serif;color:var(--or-ink);white-space:nowrap}
+.tl h3{font-size:clamp(22px,2.4vw,28px);font-weight:700}
+.role{color:var(--body);margin:6px 0 0;font-weight:600}
+.where{color:var(--mute);margin:4px 0 10px;font-weight:500}
+.tl .brk h3,.tl .brk ul li{color:var(--mute)}
+.tl ul{margin:0;padding-left:20px}.tl ul li{display:list-item;border:0;padding:3px 0;color:var(--body)}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="tl">
+      <li><div class="when">2026 – Present</div><div>
+        <h3>Independent Projects &amp; Freelance</h3>
+        <ul><li>Various personal projects to enhance AI-driven development.</li>
+        <li>Working on a turn-based strategy video game.</li></ul></div></li>
+      <li class="brk"><div class="when">2023 – 2026</div><div>
+        <h3>Career Break</h3><p class="where">Spain</p>
+        <ul><li>Relocated to Spain and took dedicated time off for family caregiving.</li>
+        <li>Stayed up to date in game development through Unity updates, solo exploration and testing, and AI-assisted workflows.</li></ul></div></li>
+      <li><div class="when">2022 – 2023</div><div>
+        <h3>Kluge Interactive</h3><p class="role">Project Lead and Senior Developer</p><p class="where">Remote - Argentina</p>
+        <ul><li>Senior Developer on Final Fury, a VR-exclusive fighting game, responsible for performance, tool enhancements, events and UI systems.</li>
+        <li>Project Lead on an unannounced project.</li></ul></div></li>
+      <li><div class="when">2017 – 2022</div><div>
+        <h3>3DAR</h3><p class="role">Lead Unity Developer</p><p class="where">Hybrid - Argentina</p>
+        <ul><li>Led development on two award-winning VR narrative and interactive experiences, successfully launched on Oculus Quest 1 &amp; 2, Oculus Rift, Steam, and Viveport Infinity platforms.</li>
+        <li>Led various other smaller projects, most notably an Adidas Terrex VR experience.</li></ul></div></li>
+      <li><div class="when">2015 – 2016</div><div>
+        <h3>Remo Animation Studio</h3><p class="role">Unity Developer</p><p class="where">On-site - Argentina</p>
+        <ul><li>Supported the execution of multiple projects, including interactive installations and an interactive table designed to showcase the gated community called Puertos.</li></ul></div></li>
+      <li><div class="when">2013 – 2015</div><div>
+        <h3>Itayusoft</h3><p class="role">Junior Unity Developer</p><p class="where">On-site - Argentina</p>
+        <ul><li>Programmed various modules for a Skyrim-inspired video game.</li></ul></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+#education{background:var(--bg2);border-block:1px solid var(--line)}
+.edu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+#languages{margin-top:48px}
+#languages .edu article{min-height:0}
+#languages .edu p{color:var(--or)}
+.edu article{min-height:220px;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.edu .when{font-size:15px}
+.edu h3{font-size:20px;font-weight:700;margin:8px 0 6px}
+.edu p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section class="band" id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="edu" id="edu"></div>
+    <div id="languages">
+      <h2>Languages</h2>
+      <div class="edu">
+        <article><h3>Spanish</h3><p>Native</p></article>
+        <article><h3>English</h3><p>Professional</p></article>
+        <article><h3>Catalan</h3><p>Beginner</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px 24px}
+.sk h3{font-size:20px;font-weight:700;color:var(--or);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sk ul{list-style:none;margin:0;padding:0}
+.sk li{padding:10px 0;border-bottom:1px solid var(--line);font-weight:500;font-size:15px;color:var(--body)}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="sk" id="sk"></div>
+  </div>
+</section>
+
+<style>
+footer{position:fixed;left:var(--side,0px);right:0;bottom:0;z-index:9;padding:10px max(5vw,16px);border-top:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:13px}
+body{padding-bottom:var(--foot,96px)}
+@media(min-width:861px){body{--foot:64px}}
+@media(max-width:860px){footer{position:static}body{padding-bottom:0}}
+.ft{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 24px}
+.ft b{color:var(--ink);font:700 16px Archivo,sans-serif;margin-right:10px}
+.ft ul{display:flex;flex-wrap:wrap;gap:4px 24px;list-style:none;margin:0;padding:0}
+.ft a{display:inline-block;padding:6px 0;color:var(--ink);text-decoration:none;font-weight:500}
+.ft a:hover{color:var(--or)}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><b>Gustavo Higa</b>Senior Unity Developer</div>
+      <ul>
+        <li><a href="mailto:goyohiga@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/goyohiga/" rel="noopener">LinkedIn</a></li>
+        <li><a href="files/CV%20GH.pdf" download="CV GH.pdf">Download CV</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+// ---- Reel config: put your clips here when you host the site (MP4/WebM, muted, 5–10 s each) ----
+// src: path to the clip, hold: seconds shown before fading to the next
+const reel=[
+  {title:"Final Fury - Kluge Interactive",sub:"VR Fighting Game",src:"videos/final-fury.mp4",hold:2,c:["#ff8a45","#3b0d00"]},
+  {title:"Paper Birds - 3DAR",sub:"VR Narrative Experience",src:"videos/paper-birds.mp4",hold:2,c:["#0f2e2c","#ff8a45"]},
+  {title:"Gloomy Eyes - 3DAR",sub:"VR Narrative Experience",src:"videos/gloomy-eyes.mp4",hold:2,c:["#2a1b4d","#ff8a45"]}
+];
+const projects=[
+  {title:"Gloomy Eyes",role:"Lead Developer",company:"3DAR",logo:"images/3dar.svg",image:"images/gloomy-eyes.jpg",link:"https://www.3dar.com/p/gloomy-eyes",
+   highlights:["Unity","VR","Steam","Oculus Rift","HTC Vive"],
+   points:["Supervised development from start to finish.","Supervised graphic fidelity and performance.","Designed various tools for artists and directors.","Designed VFXs and shaders (HLSL).","Integrated all assets, including spatialized audio.","Worked closely with all other departments and directors."]},
+  {title:"Paper Birds",role:"Lead Developer",company:"3DAR",logo:"images/3dar.svg",image:"images/paper-birds.jpg",link:"https://www.3dar.com/p/paper-birds",
+   highlights:["Unity","VR","Meta Quest","Hand Tracking"],
+   points:["Supervised development from start to finish.","Led a team of 4 developers.","Supervised graphic fidelity and performance.","Designed various tools for artists and directors.","Designed shaders (HLSL).","Worked closely with all other departments and directors."]},
+  {title:"Final Fury",role:"Senior Developer",company:"Kluge Interactive",logo:"images/kluge.svg",logoH:68,image:"images/final-fury.jpg",link:"https://finalfuryvr.com/",
+   highlights:["Unity","VR","Meta Quest","Hand Tracking"],
+   points:["Supervised graphic fidelity and performance.","Designed systems for game states and UIs.","Improved networking.","Searched and destroyed bugs."]}
+];
+const edu=[
+  ["2015","Universidad Tecnológica Nacional","Certificate, Video Game Development"],
+  ["2010 – 2014","Universidad Nacional de las Artes","Fine Arts studies"],
+  ["2008 – 2010","Universidad Tecnológica Nacional","Systems Engineering studies"]
+];
+const skills=[
+  ["Core",["Unity","C#","Python","Agentic AI Development","Photon Fusion","Networking / Multiplayer"]],
+  ["Tools & Pipeline",["Git","Plastic / Unity VCS","Addressables","Custom editor tools and importers","UI Toolkit / uGUI","DOTween","Android Debug Bridge (adb)","Jira / Trello / Slack"]],
+  ["Graphics",["Shaders (HLSL)","Shader Graph","VFX Graph","Scriptable Render Pipeline (SRP, URP, HDRP)","Performance optimization and profiling","Unity Profiler","RenderDoc"]],
+  ["Virtual Reality",["OpenXR","XR Interaction Toolkit","Meta XR SDK","Hand tracking"]],
+  ["Cinematics & Audio",["Timeline","Cinemachine","Wwise integration","Audio spatialization"]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+document.getElementById('fp').innerHTML=projects.map(p=>`<article class="proj" style="${p.image?`background-image:url('${esc(p.image)}')`:''}"><div class="in">
+  <h3>${esc(p.title)}</h3><p class="role">${esc(p.role)}</p>
+  <ul class="chips">${p.highlights.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
+  <ul class="pts">${p.points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+  <${p.link?`a class="top" href="${esc(p.link)}" target="_blank" rel="noopener" aria-label="${esc(p.title)} on ${esc(p.company)}'s site"`:'span class="top"'}>${p.logo?`<img class="logo-i"${p.logoH?` style="height:${p.logoH}px"`:''} src="${esc(p.logo)}" alt="${esc(p.company)}">`:`<span class="logo-t">${esc(p.company)}</span>`}</${p.link?'a':'span'}></article>`).join('');
+document.getElementById('edu').innerHTML=edu.map(([w,s,d])=>`<article><div class="when">${esc(w)}</div><h3>${esc(s)}</h3><p>${esc(d)}</p><p>Buenos Aires, Argentina</p></article>`).join('');
+document.getElementById('sk').innerHTML=skills.map(([t,list])=>`<div><h3>${esc(t)}</h3><ul>${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+function initReel(stage){
+
+let items=reel.slice(),cur=0,timer=null;
+
+function build(){
+  stage.innerHTML=items.map(it=>`<div class="item"><div class="slide">${it.src
+    ?`<video muted playsinline preload="auto" tabindex="-1" src="${esc(it.src)}"></video>`
+    :`<div class="ph" style="background:radial-gradient(120% 90% at 20% 10%,${it.c[1]} 0%,${it.c[0]} 55%,#0b0b0b 100%)"></div>`}</div>
+    <div class="cap"><b>${esc(it.title)}</b><small>${esc(it.sub)}</small></div></div>`).join('');
+  stage.querySelectorAll('video').forEach((v,i)=>v.addEventListener('ended',()=>setCap(i,1)));
+  showWhenSeen(0);
+}
+// each video waits until most of it is on screen (on phones they sit below the intro)
+function showWhenSeen(i){
+  const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();show(i)}},{threshold:.6});
+  o.observe(stage.children[i]);
+}
+const setCap=(i,o)=>{stage.children[i].querySelector('.cap').style.opacity=o}; // caption fades in during the slowdown, fully opaque when the video stops
+const vid=i=>stage.children[i].querySelector('video');
+function play(i){const v=vid(i);if(!v)return;v.playbackRate=1;try{v.currentTime=0}catch(e){}const p=v.play();if(p)p.catch(()=>{})}
+function show(i){
+  cur=i;
+  stage.children[i].classList.add('on'); // fades in, stays; video freezes on its last frame
+  play(i);
+  clearTimeout(timer);
+  if(i<items.length-1)timer=setTimeout(()=>showWhenSeen(i+1),(items[i].hold||6)*1000);
+}
+// the last second of each video decelerates smoothly to a full stop on its final frame
+const RAMP=1.8; // seconds of video spent slowing down; speed = 1 - p^5 (p = progress through the ramp): stays near full speed, then drops away sharply
+const CAP_FADE=0.5; // seconds: caption fade-in length, ending exactly when the video stops
+const rate=left=>left>=RAMP?1:Math.max(0.0625,1-Math.pow(1-left/RAMP,5));
+function secsToStop(left){let t=0;for(let l=left;l>0.05;l-=0.01)t+=0.01/rate(l);return t} // real time until the video stops
+setInterval(()=>items.forEach((it,i)=>{const v=vid(i);if(!v||v.paused||v.ended||!isFinite(v.duration))return;
+  const left=v.duration-v.currentTime;
+  if(left<=0.05){v.pause();v.playbackRate=1;setCap(i,1);return}
+  setCap(i,1-Math.min(1,secsToStop(left)/CAP_FADE)); // 0 until CAP_FADE seconds before the stop, 1 when it stops
+  v.playbackRate=rate(left)}),30);
+build();
+}
+document.querySelectorAll('.stage').forEach(initReel);
+}
+</script>
+<script>
+{
+// highlight the nav link of the section currently on screen
+const links=[...document.querySelectorAll('nav ul a')],cur=document.querySelector('nav .cur');
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function spy(){
+  let active=-1;
+  secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*0.4)active=i});
+  if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-2)active=secs.length-1; // bottom of page
+  links.forEach((a,i)=>i===active?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  cur.textContent=links[Math.max(active,0)].textContent;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  cur.closest('nav').style.setProperty('--p',max>0?Math.min(1,scrollY/max):0);
+}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+}
+</script>
+</body>
+</html>
